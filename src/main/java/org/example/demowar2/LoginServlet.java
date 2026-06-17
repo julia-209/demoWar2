@@ -24,22 +24,17 @@ public class LoginServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         resp.setContentType("text/html;charset=UTF-8");
         PrintWriter out = resp.getWriter();
-
         out.println("<!DOCTYPE html><html><head><title>Вход</title></head><body>");
         out.println("<h2>Вход в систему</h2>");
-
         if ("true".equals(req.getParameter("error"))) {
             out.println("<p style='color: red;'><b>Ошибка:</b> Неверное имя пользователя или пароль!</p>");
         }
-
         out.println("<form method='POST' action='login'>");
         out.println("Имя пользователя: <input type='text' name='username' required><br><br>");
         out.println("Пароль: <input type='password' name='password' required><br><br>");
         out.println("<input type='submit' value='Войти'>");
         out.println("</form>");
-        out.println("</body></html>");
-    }
-
+        out.println("</body></html>"); }
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
         String username = req.getParameter("username");
